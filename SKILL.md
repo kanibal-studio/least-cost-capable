@@ -1,11 +1,22 @@
 ---
 name: least-cost-capable
-description: Compare declared relative cost ranks among catalogued agent models after checking task capability, availability, authorization, workload, and cost evidence.
+description: Compare declared relative cost ranks among catalogued AI agent models after checking task capability, availability, authorization, workload, and comparable cost evidence. Use when choosing the cheapest capable model from a supplied model catalogue, reviewing LLM routing choices, or auditing whether model-selection cost evidence is comparable. Do not use to invent prices, browse provider pricing, call external APIs, or switch models automatically.
+license: MIT
+compatibility: Requires Python 3.10+ for scripts/select_model.py (standard library only, no network access).
 ---
 
 # Least-cost capable model selection
 
 Compare candidates in the user's supplied catalogue. This is a decision aid based only on supplied facts; it does not establish the completeness or truth of the catalogue, promise actual savings, call providers, spend credits, change settings, or launch agents.
+
+## When to use
+
+Trigger this skill when the user asks to:
+- Pick the lowest-cost model that meets a task's required capabilities from a supplied catalogue.
+- Compare declared relative cost ranks across candidate models using explicit availability, authorization, and cost evidence.
+- Audit whether a model-routing choice rests on comparable cost metrics (same metric, unit, workload, and observation window) or has missing facts.
+
+## Procedure
 
 1. Define the task's required capabilities from the requested work and risk. Treat capability claims as supplied evidence, not as assumptions based on model names.
 2. Treat only explicit `true`/`false` availability and authorization as known. Unknown or omitted values stay unresolved. A candidate marked unavailable or unauthorized is excluded with that reason.

@@ -32,9 +32,18 @@ git clone https://github.com/kanibal-studio/least-cost-capable ~/.claude/skills/
 
 Or copy this folder into a project's `.claude/skills/least-cost-capable/` to share it with the repository. Claude Code reads `SKILL.md` from that folder, and the helper stays at `scripts/select_model.py` inside it. Describe the task, give Claude a catalogue in the format of `examples/catalogue.json` (or the facts to build one), and ask it to use the least-cost-capable skill. The skill reports a choice from the catalogue's facts only; it does not switch models, change settings or launch agents.
 
+## Use via MCP (Claude, Cursor…)
+
+The same deterministic selector is also exposed locally to MCP-compatible AI assistants via [`kanibal-tools-mcp`](https://github.com/kanibal-studio/kanibal-tools-mcp) (`select_least_cost_capable_model`):
+
+```sh
+claude mcp add kanibal-tools -- uvx kanibal-tools-mcp
+```
+
 Created by ALTA VISTA360, S.L.U. (`kanibal-studio`).
 
 - [Altavista360](https://altavista360.com/)
+- [Altavista360 — Open-source tools](https://altavista360.com/outils/)
 - [Altavista Conseil](https://altavista-conseil.com/)
 - [Kanibal Studio](https://infos.kanibal-studio.com/)
 
